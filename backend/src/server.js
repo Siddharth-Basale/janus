@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import { config } from './config/env.js';
 import roomsRouter from './routes/rooms.js';
+import transcriptionsRouter from './routes/transcriptions.js';
 
 const app = express();
 
@@ -23,6 +24,8 @@ app.get('/api/config', (req, res) => {
 });
 
 app.use('/api/rooms', roomsRouter);
+app.use('/api/transcription', transcriptionsRouter);
+app.use('/api/transcriptions', transcriptionsRouter);
 
 app.use((err, req, res, next) => {
     // eslint-disable-next-line no-console

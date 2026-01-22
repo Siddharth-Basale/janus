@@ -1,0 +1,76 @@
+2026-01-22 12:10:19,828 - __main__ - INFO - LangChain OpenAI client configured with model 'gpt-4o'
+2026-01-22 12:10:30,141 - __main__ - INFO - 🚀 Starting FastAPI app
+2026-01-22 12:10:30,142 - __main__ - INFO - 🔑 OPENAI_API_KEY: ✅ Set
+2026-01-22 12:10:30,142 - __main__ - INFO - 🌐 Port: 8004
+2026-01-22 12:10:30,142 - __main__ - INFO - 🔧 Debug mode: True
+2026-01-22 12:15:57,222 - __main__ - INFO - ================================================================================
+2026-01-22 12:15:57,223 - __main__ - INFO - 🔍 NEW ANALYSIS REQUEST RECEIVED
+2026-01-22 12:15:57,224 - __main__ - INFO - 📅 Timestamp: 2026-01-22 12:15:57
+2026-01-22 12:15:57,225 - __main__ - INFO - 🗣️ Session ID: 7248478327600662
+2026-01-22 12:15:57,225 - __main__ - INFO - 📝 Incoming messages: 3
+2026-01-22 12:15:57,225 - __main__ - INFO - 📝 Preview:
+[2026-01-22T06:45:45.070Z] user-f8d42 (Interviewer): Hello?
+[2026-01-22T06:45:46.084Z] user-f8d42 (Interviewer): Hello?
+[2026-01-22T06:45:51.170Z] user-f8d42 (Interviewer): What is Python programming?
+2026-01-22 12:16:09,552 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 12:16:09,572 - __main__ - INFO - ✅ Analysis completed in 12.35s, context messages stored: 4
+2026-01-22 12:16:09,572 - __main__ - INFO - ================================================================================
+2026-01-22 12:16:34,428 - __main__ - INFO - ================================================================================
+2026-01-22 12:16:34,429 - __main__ - INFO - 🔍 NEW ANALYSIS REQUEST RECEIVED
+2026-01-22 12:16:34,429 - __main__ - INFO - 📅 Timestamp: 2026-01-22 12:16:34
+2026-01-22 12:16:34,429 - __main__ - INFO - 🗣️ Session ID: 7248478327600662
+2026-01-22 12:16:34,430 - __main__ - INFO - 📝 Incoming messages: 5
+2026-01-22 12:16:34,430 - __main__ - INFO - 📝 Preview:
+[2026-01-22T06:45:45.070Z] user-f8d42 (Interviewer): Hello?
+[2026-01-22T06:45:46.084Z] user-f8d42 (Interviewer): Hello?
+[2026-01-22T06:45:51.170Z] user-f8d42 (Interviewer): What is Python programming?
+2026-01-22 12:16:41,033 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 12:16:41,037 - __main__ - INFO - ✅ Analysis completed in 6.61s, context messages stored: 10
+2026-01-22 12:16:41,038 - __main__ - INFO - ================================================================================
+2026-01-22 12:17:00,795 - __main__ - INFO - 🔄 RESET REQUEST RECEIVED
+2026-01-22 12:17:00,796 - __main__ - INFO - 📅 Reset timestamp: 2026-01-22 12:17:00
+2026-01-22 12:17:00,796 - __main__ - INFO - ✅ Cleared session 7248478327600662
+2026-01-22 12:37:56,764 - __main__ - INFO - LangChain OpenAI client configured with model 'gpt-4o'
+2026-01-22 12:37:58,437 - __main__ - INFO - 🚀 Starting FastAPI app
+2026-01-22 12:37:58,437 - __main__ - INFO - 🔑 OPENAI_API_KEY: ✅ Set
+2026-01-22 12:37:58,437 - __main__ - INFO - 🌐 Port: 8004
+2026-01-22 12:37:58,438 - __main__ - INFO - 🔧 Debug mode: True
+2026-01-22 12:38:54,497 - __main__ - INFO - Session candidate-765165916 calibrated
+2026-01-22 12:40:28,356 - __main__ - INFO - Session candidate-163245505 calibrated
+2026-01-22 12:41:18,906 - __main__ - INFO - ================================================================================
+2026-01-22 12:41:18,906 - __main__ - INFO - 🔍 NEW ANALYSIS REQUEST RECEIVED
+2026-01-22 12:41:18,907 - __main__ - INFO - 📅 Timestamp: 2026-01-22 12:41:18
+2026-01-22 12:41:18,907 - __main__ - INFO - 🗣️ Session ID: 6410876407510424
+2026-01-22 12:41:18,908 - __main__ - INFO - 📝 Incoming messages: 12
+2026-01-22 12:41:18,908 - __main__ - INFO - 📝 Preview:
+[2026-01-22T07:08:24.852Z] Sid (Candidate): No.
+[2026-01-22T07:09:31.143Z] Sid (Candidate): Hello?
+[2026-01-22T07:10:45.055Z] user-832a6 (Interviewer): Exactly.
+2026-01-22 12:41:25,935 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 12:41:25,956 - __main__ - INFO - ✅ Analysis completed in 7.05s, context messages stored: 13
+2026-01-22 12:41:25,956 - __main__ - INFO - ================================================================================
+2026-01-22 12:45:51,680 - __main__ - INFO - ================================================================================
+2026-01-22 12:45:51,680 - __main__ - INFO - 🔍 NEW ANALYSIS REQUEST RECEIVED
+2026-01-22 12:45:51,681 - __main__ - INFO - 📅 Timestamp: 2026-01-22 12:45:51
+2026-01-22 12:45:51,681 - __main__ - INFO - 🗣️ Session ID: 1398590650411862
+2026-01-22 12:45:51,682 - __main__ - INFO - 📝 Incoming messages: 22
+2026-01-22 12:45:51,682 - __main__ - INFO - 📝 Preview:
+[2026-01-22T07:08:24.852Z] Sid (Candidate): No.
+[2026-01-22T07:09:31.143Z] Sid (Candidate): Hello?
+[2026-01-22T07:10:45.055Z] user-832a6 (Interviewer): Exactly.
+2026-01-22 12:45:55,755 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 12:45:55,760 - __main__ - INFO - ✅ Analysis completed in 4.08s, context messages stored: 23
+2026-01-22 12:45:55,761 - __main__ - INFO - ================================================================================
+2026-01-22 12:46:22,991 - __main__ - INFO - ================================================================================
+2026-01-22 12:46:22,992 - __main__ - INFO - 🔍 NEW ANALYSIS REQUEST RECEIVED
+2026-01-22 12:46:22,992 - __main__ - INFO - 📅 Timestamp: 2026-01-22 12:46:22
+2026-01-22 12:46:22,993 - __main__ - INFO - 🗣️ Session ID: 1398590650411862
+2026-01-22 12:46:22,993 - __main__ - INFO - 📝 Incoming messages: 29
+2026-01-22 12:46:22,993 - __main__ - INFO - 📝 Preview:
+[2026-01-22T07:08:24.852Z] Sid (Candidate): No.
+[2026-01-22T07:09:31.143Z] Sid (Candidate): Hello?
+[2026-01-22T07:10:45.055Z] user-832a6 (Interviewer): Exactly.
+2026-01-22 12:46:29,807 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 12:46:37,084 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-22 12:46:37,092 - __main__ - INFO - ✅ Analysis completed in 14.10s, context messages stored: 13
+2026-01-22 12:46:37,093 - __main__ - INFO - ================================================================================

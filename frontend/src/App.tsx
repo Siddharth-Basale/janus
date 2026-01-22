@@ -1,6 +1,11 @@
 import { type FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Janus from 'janus-gateway';
 import adapter from 'webrtc-adapter';
+import CandidateTranscription from './components/CandidateTranscription';
+import InterviewerTranscription from './components/InterviewerTranscription';
+import InterviewAssistant from './components/InterviewAssistant';
+import CandidateVideoAnalyzer from './components/CandidateVideoAnalyzer';
+import GazeTrackingDisplay from './components/GazeTrackingDisplay';
 
 declare global {
     interface Window {
@@ -35,9 +40,12 @@ const fetchJson = async <T,>(input: RequestInfo, init?: RequestInit) => {
     return response.json() as Promise<T>;
 };
 
+type UserRole = 'interviewer' | 'candidate' | null;
+
 export default function App() {
     const [roomName, setRoomName] = useState('');
     const [displayName, setDisplayName] = useState(() => `user-${crypto.randomUUID().slice(0, 5)}`);
+    const [userRole, setUserRole] = useState<UserRole>(null);
     const [status, setStatus] = useState<string | null>(null);
     const [config, setConfig] = useState<GatewayConfig | null>(null);
     const [loading, setLoading] = useState(false);
@@ -64,6 +72,18 @@ export default function App() {
     const localVideoRef = useRef<HTMLVideoElement | null>(null);
     const localStreamRef = useRef<MediaStream | null>(null);
     const [remoteStreams, setRemoteStreams] = useState<Array<{ id: number; stream: MediaStream; display?: string }>>([]);
+    const [gazeData, setGazeData] = useState<any>(null);
+    
+    // Find candidate stream for interviewer
+    const candidateStream = useMemo(() => {
+        if (userRole !== 'interviewer') return null;
+        // Find the first remote stream that's not the interviewer
+        const candidate = remoteStreams.find(stream => {
+            const label = stream.display?.toLowerCase() || '';
+            return label !== displayName?.toLowerCase();
+        });
+        return candidate?.stream || (remoteStreams.length > 0 ? remoteStreams[0].stream : null);
+    }, [remoteStreams, userRole, displayName]);
 
     const logDebug = useCallback((message: string) => {
         const line = `${new Date().toLocaleTimeString()} ${message}`;
@@ -470,7 +490,9 @@ export default function App() {
     useEffect(() => {
         if (localVideoRef.current && localPreviewStream) {
             localVideoRef.current.srcObject = localPreviewStream;
-            void localVideoRef.current.play().catch(() => { });
+            void localVideoRef.current.play().catch((err) => {
+                console.error('Error playing local video:', err);
+            });
         }
     }, [localPreviewStream, view]);
 
@@ -480,27 +502,63 @@ export default function App() {
                 <div className="lobby-screen">
                     <div className="lobby-card">
                         <h1>Join a meeting</h1>
-                        <form onSubmit={handleRoomSubmit} className="room-form">
-                            <label htmlFor="room-name">Room name</label>
-                            <input
-                                id="room-name"
-                                value={roomName}
-                                onChange={(event) => setRoomName(event.target.value)}
-                                placeholder="e.g. monday-standup"
-                                autoComplete="off"
-                            />
-                            <label htmlFor="display-name">Display name</label>
-                            <input
-                                id="display-name"
-                                value={displayName}
-                                onChange={(event) => setDisplayName(event.target.value)}
-                                placeholder="How you appear to others"
-                                autoComplete="off"
-                            />
-                            <button type="submit" disabled={loading || joining}>
-                                {loading || joining ? 'Joining…' : 'Join'}
-                            </button>
-                        </form>
+                        {!userRole ? (
+                            <div className="role-selection">
+                                <h2>Select your role</h2>
+                                <div className="role-buttons">
+                                    <button
+                                        type="button"
+                                        className="role-button interviewer"
+                                        onClick={() => setUserRole('interviewer')}
+                                    >
+                                        <span className="role-icon">👔</span>
+                                        <span className="role-title">Interviewer</span>
+                                        <span className="role-description">Conduct interviews and view analysis</span>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className="role-button candidate"
+                                        onClick={() => setUserRole('candidate')}
+                                    >
+                                        <span className="role-icon">👤</span>
+                                        <span className="role-title">Candidate</span>
+                                        <span className="role-description">Participate in the interview</span>
+                                    </button>
+                                </div>
+                            </div>
+                        ) : (
+                            <form onSubmit={handleRoomSubmit} className="room-form">
+                                <div className="role-badge">
+                                    <span>Role: {userRole === 'interviewer' ? '👔 Interviewer' : '👤 Candidate'}</span>
+                                    <button
+                                        type="button"
+                                        className="change-role"
+                                        onClick={() => setUserRole(null)}
+                                    >
+                                        Change
+                                    </button>
+                                </div>
+                                <label htmlFor="room-name">Room name</label>
+                                <input
+                                    id="room-name"
+                                    value={roomName}
+                                    onChange={(event) => setRoomName(event.target.value)}
+                                    placeholder="e.g. interview-room-1"
+                                    autoComplete="off"
+                                />
+                                <label htmlFor="display-name">Display name</label>
+                                <input
+                                    id="display-name"
+                                    value={displayName}
+                                    onChange={(event) => setDisplayName(event.target.value)}
+                                    placeholder="How you appear to others"
+                                    autoComplete="off"
+                                />
+                                <button type="submit" disabled={loading || joining}>
+                                    {loading || joining ? 'Joining…' : 'Join'}
+                                </button>
+                            </form>
+                        )}
                         {status && <p className="status">{status}</p>}
                     </div>
                 </div>
@@ -524,7 +582,12 @@ export default function App() {
                         <section className="video-grid">
                             {localPreviewStream ? (
                                 <div className="video-card self">
-                                    <video ref={localVideoRef} autoPlay playsInline muted />
+                                    <video 
+                                        ref={localVideoRef} 
+                                        autoPlay 
+                                        playsInline 
+                                        muted={userRole === 'candidate'} 
+                                    />
                                     <span className="badge">{displayName || 'You'}</span>
                                 </div>
                             ) : (
@@ -533,13 +596,18 @@ export default function App() {
                                     <p className="waiting">Camera preview will appear once media is granted.</p>
                                 </div>
                             )}
-                            {remoteStreams.map((feed) => (
-                                <RemoteVideoTile
-                                    key={feed.id}
-                                    stream={feed.stream}
-                                    label={feed.display ?? `Participant ${feed.id}`}
-                                />
-                            ))}
+                            {remoteStreams.map((feed) => {
+                                const isCandidate = feed.display?.toLowerCase().includes('candidate') || 
+                                                   (userRole === 'interviewer' && feed.display?.toLowerCase() !== displayName?.toLowerCase());
+                                return (
+                                    <RemoteVideoTile
+                                        key={feed.id}
+                                        stream={feed.stream}
+                                        label={feed.display ?? `Participant ${feed.id}`}
+                                        isCandidate={isCandidate}
+                                    />
+                                );
+                            })}
                             {!isReadyToPublish && <p className="waiting">Waiting for media…</p>}
                         </section>
 
@@ -557,8 +625,52 @@ export default function App() {
                                     <code>{config.janus.websocket}</code>
                                 </div>
                             )}
+
+                            {/* Transcription Components */}
+                            {userRole === 'candidate' && localPreviewStream && (
+                                <CandidateTranscription
+                                    localStream={localPreviewStream}
+                                    userName={displayName}
+                                    socketId={ownFeedIdRef.current?.toString() || null}
+                                />
+                            )}
+                            {userRole === 'interviewer' && localPreviewStream && (
+                                <InterviewerTranscription
+                                    localStream={localPreviewStream}
+                                    userName={displayName}
+                                    socketId={ownFeedIdRef.current?.toString() || null}
+                                />
+                            )}
+
+                            {/* Candidate Video Analyzer for Interviewer - analyzes candidate's remote video */}
+                            {userRole === 'interviewer' && candidateStream && (
+                                <CandidateVideoAnalyzer
+                                    candidateStream={candidateStream}
+                                    sessionId={activeRoomId ? `candidate-${activeRoomId}` : `candidate-default`}
+                                    onGazeData={setGazeData}
+                                />
+                            )}
+
+                            {/* Gaze Tracking Display for Interviewer */}
+                            {userRole === 'interviewer' && (
+                                <GazeTrackingDisplay 
+                                    gazeData={gazeData} 
+                                    candidateSessionId={activeRoomId ? `candidate-${activeRoomId}` : undefined}
+                                />
+                            )}
                         </aside>
                     </div>
+
+                    {/* Interview Assistant for Interviewer - Full width below */}
+                    {userRole === 'interviewer' && (
+                        <div className="assistant-container">
+                            <InterviewAssistant
+                                localStream={localPreviewStream}
+                                userName={displayName}
+                                socketId={ownFeedIdRef.current?.toString() || null}
+                            />
+                        </div>
+                    )}
                 </>
             )}
 
@@ -601,7 +713,7 @@ export default function App() {
     );
 }
 
-function RemoteVideoTile({ stream, label }: { stream: MediaStream; label: string }) {
+function RemoteVideoTile({ stream, label, isCandidate = false }: { stream: MediaStream; label: string; isCandidate?: boolean }) {
     const videoRef = useRef<HTMLVideoElement | null>(null);
 
     useEffect(() => {
@@ -611,9 +723,10 @@ function RemoteVideoTile({ stream, label }: { stream: MediaStream; label: string
     }, [stream]);
 
     return (
-        <div className="video-card">
+        <div className={`video-card ${isCandidate ? 'candidate-video' : ''}`}>
             <video ref={videoRef} autoPlay playsInline />
             <span className="badge">{label}</span>
+            {isCandidate && <span className="candidate-indicator">👤 Candidate</span>}
         </div>
     );
 }
